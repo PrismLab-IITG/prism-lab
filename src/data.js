@@ -93,9 +93,9 @@ export const interns = [
     email: "knived08@gmail.com",
     photo: "/images/NivedSagar.png",
   },
-  {
-    
-  }
+  // {
+
+  // }
 ];
 
 export const alumni = [
@@ -175,33 +175,270 @@ export const fundedProjects = [
 ];
 
 // ── Publications ──
-export const publications = [
-  { year: 2026, type: "Journal", title: "BAND: Balanced Acceleration for Nested Dependent-bound Loops on CGRAs", authors: "Christie Sajitha Sajan, Satyajit Das, Kevin J.M. Martin, Phillippe Coussy", venue: "IEEE Embedded Systems Letters", doi: "10.1109/LES/2026/3731211"},
-  { year: 2026, type: "Journal", title: "ALISTA: Accelerator using LSH-based maximum inner-product search in transformer attention", authors: "Satyajit Das, et al.", venue: "Integration the VLSI Journal (Elsevier)", doi: "10.1016/j.vlsi.2024.102784" },
-  { year: 2026, type: "Conference", title: "GhostWriter: Exploiting GPU-Cache Contention to Steal and Steer Multi-tenant Large-Language-Model Inference", authors: "Ranjit Das, S. Vijayakumar", venue: "Security, Privacy, and Applied Cryptography Engineering (SPACE 2025), LNCS vol. 16406, pp. 134–153, Springer", doi: "10.1007/978-3-031-82435-4_8" },
-  { year: 2024, type: "Journal", title: "CREPE: Concurrent Reverse-modulo-scheduling and Placement for CGRAs", authors: "Chilankamol Sunny, Satyajit Das, Kevin Martin, Philippe Coussy", venue: "IEEE Transactions on Reconfigurable Systems (IEEE TRS)", doi: "10.1109/TRS.2024.3411234" },
-  { year: 2024, type: "Journal", title: "A Novel Direct Digitizer for Leaky Differential Capacitive Sensors using Phase Sensitive Integration", authors: "R. Selventhiran, V. Rajalingam, S. Kodagoda, Satyajit Das", venue: "IEEE Sensors Letters", doi: "10.1109/lsens.2024.3398644" },
-  { year: 2024, type: "Conference", title: "SimEx-ViT: Explainable Vision Transformer with Similarity-Based Attention Modulation", authors: "Shine P. Sunny, Satyajit Das", venue: "International Conference on Computer Analysis of Images and Patterns (CAIP), pp. 123–134", doi: "" },
-  { year: 2024, type: "Conference", title: "SplitMS: Split Modulo-Scheduling for Accelerating Loops Onto CGRAs", authors: "Chilankamol Sunny, Satyajit Das, Kevin Martin, T. Peyret, Philippe Coussy", venue: "IEEE Symposium on Application-Specific Systems, Processors and Technology (ASAP), pp. 240–248, IEEE", doi: "" },
-  { year: 2024, type: "Conference", title: "Efficient FFT-Based CNN Acceleration with Intra-Patch Parallelization and Flex-Stationary Dataflow", authors: "Ritik Tiwari, Satyajit Das", venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 1–9, Springer", doi: "" },
-  { year: 2024, type: "Conference", title: "Spectral-Blaze: A High-Performance FFT-Based CNN Accelerator", authors: "Abhishek Neogi, Satyajit Das", venue: "IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 655–660, IEEE", doi: "" },
-  { year: 2024, type: "Conference", title: "Standalone Nested Loop Acceleration on CGRAs for Signal Processing Applications", authors: "Chilankamol Sunny, Satyajit Das, Kevin Martin, Philippe Coussy", venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 222–238, Springer", doi: "" },
-  { year: 2024, type: "Conference", title: "ByteZip: Efficient Lossless Compression for Structured Byte Streams Using DNNs", authors: "P. Puthumanapully, Satyajit Das", venue: "International Conference on Information Networking (ICOIN)", doi: "" },
-  { year: 2023, type: "Conference", title: "Energy Efficient DNN Compaction for Edge Deployment", authors: "Shin Darshay, D. Deb, D. Sharma, D. Aggarwal, Satyajit Das", venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 303–303, Springer", doi: "10.1007/978-3-031-42921-7_19" },
-  { year: 2022, type: "Journal", title: "An efficient and flexible stochastic CGRA mapping approach", authors: "Satyajit Das, Kevin Martin, T. Peyret, Philippe Coussy", venue: "IEEE Transactions on Computers", doi: "10.1109/tc.2022.3157834" },
-  { year: 2022, type: "Journal", title: "Energy efficient hardware loop based optimization for CGRAs", authors: "Chilankamol Sunny, Satyajit Das, Kevin Martin, Philippe Coussy", venue: "Journal of Signal Processing Systems (JSPS), IEEE", doi: "10.1007/s11265-021-01718-3" },
-  { year: 2022, type: "Conference", title: "Reinforcement Learning based Efficient Mapping of DNN Models onto Accelerators", authors: "Nilesh P. Salve, Satyajit Das", venue: "IEEE International Conference on High-Speed Systems (ISVLSI), pp. 1–6, IEEE", doi: "" },
-  { year: 2021, type: "Journal", title: "Floating point CGRA based ultra-low power DSP accelerator", authors: "R. Prasad, Satyajit Das, Kevin Martin, Philippe Coussy", venue: "Journal of Signal Processing Systems (JSPS), Springer", doi: "10.1007/s11265-021-01709-4" },
-  { year: 2021, type: "Conference", title: "Hardware-based loop optimization for CGRA architectures", authors: "Satyajit Das, Kevin Martin, Philippe Coussy", venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 65–80, Springer", doi: "10.1007/978-3-030-79025-7_23" },
-  { year: 2020, type: "Conference", title: "Energy Efficient Acceleration of Floating Point Applications onto CGRA", authors: "Satyajit Das, Kevin Martin, Philippe Coussy", venue: "IEEE Symposium in Low-Power and High-Speed Chips (COOL CHIPS), pp. 1621–1626, IEEE", doi: "" },
-  { year: 2020, type: "Conference", title: "TRANSPIRE: An energy-efficient TRANSprecision floating-point Programmable archItectuRE", authors: "G. Tagliavini, Satyajit Das, et al.", venue: "Design, Automation & Test in Europe (DATE), pp. 1067–1072, IEEE", doi: "10.23919/DATE48585.2020.9116428" },
-  { year: 2019, type: "Conference", title: "Context-memory aware mapping for energy efficient acceleration with CGRAs", authors: "Satyajit Das, Kevin Martin, Philippe Coussy", venue: "Design, Automation & Test in Europe (DATE), pp. 336–341, IEEE", doi: "10.23919/DATE.2019.8714817" },
-  { year: 2018, type: "Journal", title: "An energy-efficient integrated programmable array accelerator and compilation flow for near-sensor ultralow power processing", authors: "Satyajit Das, et al.", venue: "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (IEEE TCAD), 38(9), 1683–1696", doi: "10.1109/tcad.2018.2864328" },
-  { year: 2018, type: "Conference", title: "A heterogeneous cluster with reconfigurable accelerator for energy efficient near-sensor data analytics", authors: "Satyajit Das, Kevin Martin, Davide Rossi, Philippe Coussy", venue: "IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–4, IEEE", doi: "" },
-  { year: 2017, type: "Conference", title: "Efficient mapping of CDFG onto coarse-grained reconfigurable array architectures", authors: "Satyajit Das, Kevin Martin, Anupam Das", venue: "IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 521–526, IEEE", doi: "" },
-  { year: 2017, type: "Conference", title: "A 142mops/mw integrated programmable array accelerator for smart visual processing", authors: "Satyajit Das, et al.", venue: "IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–4, IEEE", doi: "" },
-  { year: 2016, type: "Conference", title: "A scalable design approach to efficiently map applications on CGRAs", authors: "Satyajit Das, Kevin Martin, D. Akter, D. Ramanee, Philippe Coussy", venue: "IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 641–642, IEEE", doi: "" },
-  { year: 2014, type: "Conference", title: "Remote cache-timing attacks against AES", authors: "B. Sharma, D. F. Kune, D. Feldman, Satyajit Das", venue: "First Workshop on Cryptography and Security in Computing Systems, pp. 45–48", doi: "10.1145/2556315.2556325" },
+// export const publications = [
+//   { year: 2026, type: "Journal", title: "BAND: Balanced Acceleration for Nested Dependent-bound Loops on CGRAs", authors: "Christie Sajitha Sajan, Satyajit Das, Kevin J.M. Martin, Phillippe Coussy", venue: "IEEE Embedded Systems Letters", doi: "10.1109/LES/2026/3731211"},
+//   { year: 2026, type: "Journal", title: "ALISTA: Accelerator using LSH-based maximum inner-product search in transformer attention", authors: "Satyajit Das, et al.", venue: "Integration the VLSI Journal (Elsevier)", doi: "10.1016/j.vlsi.2024.102784" },
+//   { year: 2026, type: "Conference", title: "GhostWriter: Exploiting GPU-Cache Contention to Steal and Steer Multi-tenant Large-Language-Model Inference", authors: "Ranjit Das, S. Vijayakumar", venue: "Security, Privacy, and Applied Cryptography Engineering (SPACE 2025), LNCS vol. 16406, pp. 134–153, Springer", doi: "10.1007/978-3-031-82435-4_8" },
+//   { year: 2024, type: "Journal", title: "CREPE: Concurrent Reverse-modulo-scheduling and Placement for CGRAs", authors: "Chilankamol Sunny, Satyajit Das, Kevin Martin, Philippe Coussy", venue: "IEEE Transactions on Reconfigurable Systems (IEEE TRS)", doi: "10.1109/TRS.2024.3411234" },
+//   { year: 2024, type: "Journal", title: "A Novel Direct Digitizer for Leaky Differential Capacitive Sensors using Phase Sensitive Integration", authors: "R. Selventhiran, V. Rajalingam, S. Kodagoda, Satyajit Das", venue: "IEEE Sensors Letters", doi: "10.1109/lsens.2024.3398644" },
+//   { year: 2024, type: "Conference", title: "SimEx-ViT: Explainable Vision Transformer with Similarity-Based Attention Modulation", authors: "Shine P. Sunny, Satyajit Das", venue: "International Conference on Computer Analysis of Images and Patterns (CAIP), pp. 123–134", doi: "" },
+//   { year: 2024, type: "Conference", title: "SplitMS: Split Modulo-Scheduling for Accelerating Loops Onto CGRAs", authors: "Chilankamol Sunny, Satyajit Das, Kevin Martin, T. Peyret, Philippe Coussy", venue: "IEEE Symposium on Application-Specific Systems, Processors and Technology (ASAP), pp. 240–248, IEEE", doi: "" },
+//   { year: 2024, type: "Conference", title: "Efficient FFT-Based CNN Acceleration with Intra-Patch Parallelization and Flex-Stationary Dataflow", authors: "Ritik Tiwari, Satyajit Das", venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 1–9, Springer", doi: "" },
+//   { year: 2024, type: "Conference", title: "Spectral-Blaze: A High-Performance FFT-Based CNN Accelerator", authors: "Abhishek Neogi, Satyajit Das", venue: "IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 655–660, IEEE", doi: "" },
+//   { year: 2024, type: "Conference", title: "Standalone Nested Loop Acceleration on CGRAs for Signal Processing Applications", authors: "Chilankamol Sunny, Satyajit Das, Kevin Martin, Philippe Coussy", venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 222–238, Springer", doi: "" },
+//   { year: 2024, type: "Conference", title: "ByteZip: Efficient Lossless Compression for Structured Byte Streams Using DNNs", authors: "P. Puthumanapully, Satyajit Das", venue: "International Conference on Information Networking (ICOIN)", doi: "" },
+//   { year: 2023, type: "Conference", title: "Energy Efficient DNN Compaction for Edge Deployment", authors: "Shin Darshay, D. Deb, D. Sharma, D. Aggarwal, Satyajit Das", venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 303–303, Springer", doi: "10.1007/978-3-031-42921-7_19" },
+//   { year: 2022, type: "Journal", title: "An efficient and flexible stochastic CGRA mapping approach", authors: "Satyajit Das, Kevin Martin, T. Peyret, Philippe Coussy", venue: "IEEE Transactions on Computers", doi: "10.1109/tc.2022.3157834" },
+//   { year: 2022, type: "Journal", title: "Energy efficient hardware loop based optimization for CGRAs", authors: "Chilankamol Sunny, Satyajit Das, Kevin Martin, Philippe Coussy", venue: "Journal of Signal Processing Systems (JSPS), IEEE", doi: "10.1007/s11265-021-01718-3" },
+//   { year: 2022, type: "Conference", title: "Reinforcement Learning based Efficient Mapping of DNN Models onto Accelerators", authors: "Nilesh P. Salve, Satyajit Das", venue: "IEEE International Conference on High-Speed Systems (ISVLSI), pp. 1–6, IEEE", doi: "" },
+//   { year: 2021, type: "Journal", title: "Floating point CGRA based ultra-low power DSP accelerator", authors: "R. Prasad, Satyajit Das, Kevin Martin, Philippe Coussy", venue: "Journal of Signal Processing Systems (JSPS), Springer", doi: "10.1007/s11265-021-01709-4" },
+//   { year: 2021, type: "Conference", title: "Hardware-based loop optimization for CGRA architectures", authors: "Satyajit Das, Kevin Martin, Philippe Coussy", venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 65–80, Springer", doi: "10.1007/978-3-030-79025-7_23" },
+//   { year: 2020, type: "Conference", title: "Energy Efficient Acceleration of Floating Point Applications onto CGRA", authors: "Satyajit Das, Kevin Martin, Philippe Coussy", venue: "IEEE Symposium in Low-Power and High-Speed Chips (COOL CHIPS), pp. 1621–1626, IEEE", doi: "" },
+//   { year: 2020, type: "Conference", title: "TRANSPIRE: An energy-efficient TRANSprecision floating-point Programmable archItectuRE", authors: "G. Tagliavini, Satyajit Das, et al.", venue: "Design, Automation & Test in Europe (DATE), pp. 1067–1072, IEEE", doi: "10.23919/DATE48585.2020.9116428" },
+//   { year: 2019, type: "Conference", title: "Context-memory aware mapping for energy efficient acceleration with CGRAs", authors: "Satyajit Das, Kevin Martin, Philippe Coussy", venue: "Design, Automation & Test in Europe (DATE), pp. 336–341, IEEE", doi: "10.23919/DATE.2019.8714817" },
+//   { year: 2018, type: "Journal", title: "An energy-efficient integrated programmable array accelerator and compilation flow for near-sensor ultralow power processing", authors: "Satyajit Das, et al.", venue: "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (IEEE TCAD), 38(9), 1683–1696", doi: "10.1109/tcad.2018.2864328" },
+//   { year: 2018, type: "Conference", title: "A heterogeneous cluster with reconfigurable accelerator for energy efficient near-sensor data analytics", authors: "Satyajit Das, Kevin Martin, Davide Rossi, Philippe Coussy", venue: "IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–4, IEEE", doi: "" },
+//   { year: 2017, type: "Conference", title: "Efficient mapping of CDFG onto coarse-grained reconfigurable array architectures", authors: "Satyajit Das, Kevin Martin, Anupam Das", venue: "IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 521–526, IEEE", doi: "" },
+//   { year: 2017, type: "Conference", title: "A 142mops/mw integrated programmable array accelerator for smart visual processing", authors: "Satyajit Das, et al.", venue: "IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–4, IEEE", doi: "" },
+//   { year: 2016, type: "Conference", title: "A scalable design approach to efficiently map applications on CGRAs", authors: "Satyajit Das, Kevin Martin, D. Akter, D. Ramanee, Philippe Coussy", venue: "IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 641–642, IEEE", doi: "" },
+//   { year: 2014, type: "Conference", title: "Remote cache-timing attacks against AES", authors: "B. Sharma, D. F. Kune, D. Feldman, Satyajit Das", venue: "First Workshop on Cryptography and Security in Computing Systems, pp. 45–48", doi: "10.1145/2556315.2556325" },
+// ];
+
+ export const publications = [
+  {
+    year: 2026,
+    type: "Journal",
+    title: "BAND: Balanced Acceleration for Nested Dependent-bound Loops on CGRAs",
+    authors: "Christie Sajitha Sajan, Satyajit Das, Kevin J. M. Martin, Philippe Coussy",
+    venue: "IEEE Embedded Systems Letters",
+    doi: "10.1109/LES.2026.3731211",
+    doi_url: "https://doi.org/10.1109/LES.2026.3731211"
+  },
+  {
+    year: 2026,
+    type: "Journal",
+    title: "ALISTA: Accelerator using LSH-based maximum inner-product search in transformer attention",
+    authors: "Shine Parekkadan Sunny, Satyajit Das",
+    venue: "Integration, the VLSI Journal (Elsevier)",
+    doi: "10.1016/j.vlsi.2024.102784",
+    doi_url: "https://doi.org/10.1016/j.vlsi.2024.102784"
+  },
+  {
+    year: 2026,
+    type: "Conference",
+    title: "GhostWriter: Exploiting GPU-Cache Contention to Steal and Steer Multi-tenant Large-Language-Model Inference",
+    authors: "Satyajit Das, Sreenath Vijayakumar",
+    venue: "Security, Privacy, and Applied Cryptography Engineering (SPACE 2025), LNCS vol. 16406, pp. 134–153, Springer",
+    doi: "10.1007/978-3-032-16342-4_8",
+    doi_url: "https://doi.org/10.1007/978-3-032-16342-4_8"
+  },
+  {
+    year: 2024,
+    type: "Journal",
+    title: "CREPE: Concurrent Reverse-Modulo-Scheduling and Placement for CGRAs",
+    authors: "Chilankamol Sunny, Satyajit Das, Kevin J. M. Martin, Philippe Coussy",
+    venue: "IEEE Transactions on Parallel and Distributed Systems (IEEE TPDS)",
+    doi: "10.1109/TPDS.2024.3402098",
+    doi_url: "https://doi.org/10.1109/TPDS.2024.3402098"
+  },
+  {
+    year: 2024,
+    type: "Journal",
+    title: "A Novel Direct Digitizer for Leaky Differential Capacitive Sensors using Phase Sensitive Integration",
+    authors: "Muhamed Jamshir, Sreenath Vijayakumar, Satyajit Das, Karthick Thiyagarajan, Sarath Kodagoda",
+    venue: "IEEE Sensors Letters",
+    doi: "10.1109/LSENS.2024.3355249",
+    doi_url: "https://doi.org/10.1109/LSENS.2024.3355249"
+  },
+  {
+    year: 2025,
+    type: "Conference",
+    title: "SimEx-ViT: Explainable Vision Transformer with Similarity-Based Attention Modulation",
+    authors: "R. Selventhiran, Vish Rajalingam, Satyajit Das",
+    venue: "International Conference on Computer Analysis of Images and Patterns (CAIP), pp. 123–134, Springer",
+    doi: "10.1007/978-3-032-05060-1_11",
+    doi_url: "https://doi.org/10.1007/978-3-032-05060-1_11"
+  },
+  {
+    year: 2024,
+    type: "Conference",
+    title: "SplitMS: Split Modulo-Scheduling for Accelerating Loops Onto CGRAs",
+    authors: "Christie Sajitha Sajan, Kevin J. M. Martin, Satyajit Das, Philippe Coussy",
+    venue: "Euromicro Conference on Digital System Design (DSD), pp. 242–249, IEEE",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2024,
+    type: "Conference",
+    title: "Efficient FFT-Based CNN Acceleration with Intra-Patch Parallelization and Flex-Stationary Dataflow",
+    authors: "Shine Parekkadan Sunny, Satyajit Das",
+    venue: "IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–5, IEEE",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2024,
+    type: "Conference",
+    title: "Spectral-Blaze: A High-Performance FFT-Based CNN Accelerator",
+    authors: "Shine Parekkadan Sunny, Satyajit Das",
+    venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 222–238, Springer",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2024,
+    type: "Conference",
+    title: "Standalone Nested Loop Acceleration on CGRAs for Signal Processing Applications",
+    authors: "Chilankamol Sunny, Satyajit Das, Kevin J. M. Martin, Philippe Coussy",
+    venue: "Workshop on Design and Architectures for Signal and Image Processing (DASIP), Springer",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2024,
+    type: "Conference",
+    title: "ByteZip: Efficient Lossless Compression for Structured Byte Streams Using DNNs",
+    authors: "Parvathy R. P., Satyajit Das",
+    venue: "IEEE International Joint Conference on Neural Networks (IJCNN), pp. 1–8, IEEE",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2023,
+    type: "Conference",
+    title: "Energy Efficient DNN Compaction for Edge Deployment",
+    authors: "Bijin Elsa Baby, Dipika Deb, Benuraj Sharma, Kirthika Vijayakumar, Satyajit Das",
+    venue: "International Symposium on Applied Reconfigurable Computing (ARC), Springer",
+    doi: "10.1007/978-3-031-42921-7_19",
+    doi_url: "https://doi.org/10.1007/978-3-031-42921-7_19"
+  },
+  {
+    year: 2022,
+    type: "Journal",
+    title: "An Efficient and Flexible Stochastic CGRA Mapping Approach",
+    authors: "Satyajit Das, Kevin J. M. Martin, Thomas Peyret, Philippe Coussy",
+    venue: "ACM Transactions on Embedded Computing Systems (TECS), 22(1), 1–24",
+    doi: "10.1145/3550071",
+    doi_url: "https://doi.org/10.1145/3550071"
+  },
+  {
+    year: 2022,
+    type: "Journal",
+    title: "Energy efficient hardware loop based optimization for CGRAs",
+    authors: "Chilankamol Sunny, Satyajit Das, Kevin J. M. Martin, Philippe Coussy",
+    venue: "Journal of Signal Processing Systems (JSPS), 94(9), 895–912, Springer",
+    doi: "10.1007/s11265-021-01718-3",
+    doi_url: "https://doi.org/10.1007/s11265-021-01718-3"
+  },
+  {
+    year: 2022,
+    type: "Conference",
+    title: "Reinforcement Learning based Efficient Mapping of DNN Models onto Accelerators",
+    authors: "Shine Parekkadan Sunny, Satyajit Das",
+    venue: "IEEE Symposium in Low-Power and High-Speed Chips (COOL CHIPS), pp. 1–6, IEEE",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2021,
+    type: "Journal",
+    title: "Floating point CGRA based ultra-low power DSP accelerator",
+    authors: "Rohit Prasad, Satyajit Das, Kevin J. M. Martin, Philippe Coussy",
+    venue: "Journal of Signal Processing Systems (JSPS), 93(10), 1159–1171, Springer",
+    doi: "10.1007/s11265-021-01709-4",
+    doi_url: "https://doi.org/10.1007/s11265-021-01709-4"
+  },
+  {
+    year: 2021,
+    type: "Conference",
+    title: "Hardware-based loop optimization for CGRA architectures",
+    authors: "Chilankamol Sunny, Satyajit Das, Kevin J. M. Martin, Philippe Coussy",
+    venue: "International Symposium on Applied Reconfigurable Computing (ARC), pp. 65–80, Springer",
+    doi: "10.1007/978-3-030-79025-7_23",
+    doi_url: "https://doi.org/10.1007/978-3-030-79025-7_23"
+  },
+  {
+    year: 2020,
+    type: "Conference",
+    title: "Energy Efficient Acceleration of Floating Point Applications onto CGRA",
+    authors: "Satyajit Das, Rohit Prasad, Kevin J. M. Martin, Philippe Coussy",
+    venue: "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), pp. 1621–1626, IEEE",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2020,
+    type: "Conference",
+    title: "TRANSPIRE: An energy-efficient TRANSprecision floating-point Programmable archItectuRE",
+    authors: "Rohit Prasad, Satyajit Das, Kevin J. M. Martin, Giuseppe Tagliavini, Philippe Coussy, Luca Benini, Davide Rossi",
+    venue: "Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 1067–1072, IEEE",
+    doi: "10.23919/DATE48585.2020.9116428",
+    doi_url: "https://doi.org/10.23919/DATE48585.2020.9116428"
+  },
+  {
+    year: 2019,
+    type: "Conference",
+    title: "Context-memory aware mapping for energy efficient acceleration with CGRAs",
+    authors: "Satyajit Das, Kevin J. M. Martin, Philippe Coussy",
+    venue: "Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 336–341, IEEE",
+    doi: "10.23919/DATE.2019.8714817",
+    doi_url: "https://doi.org/10.23919/DATE.2019.8714817"
+  },
+  {
+    year: 2018,
+    type: "Journal",
+    title: "An energy-efficient integrated programmable array accelerator and compilation flow for near-sensor ultralow power processing",
+    authors: "Satyajit Das, Kevin J. M. Martin, Davide Rossi, Philippe Coussy, Luca Benini",
+    venue: "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (IEEE TCAD), 38(9), 1683–1696",
+    doi: "10.1109/TCAD.2018.2864328",
+    doi_url: "https://doi.org/10.1109/TCAD.2018.2864328"
+  },
+  {
+    year: 2018,
+    type: "Conference",
+    title: "A heterogeneous cluster with reconfigurable accelerator for energy efficient near-sensor data analytics",
+    authors: "Satyajit Das, Kevin J. M. Martin, Philippe Coussy, Davide Rossi",
+    venue: "IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–5, IEEE",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2017,
+    type: "Conference",
+    title: "Efficient mapping of CDFG onto coarse-grained reconfigurable array architectures",
+    authors: "Satyajit Das, Kevin J. M. Martin, Philippe Coussy, Davide Rossi, Luca Benini",
+    venue: "22nd Asia and South Pacific Design Automation Conference (ASP-DAC), pp. 127–132, IEEE",
+    doi: "10.1109/ASPDAC.2017.7858308",
+    doi_url: "https://doi.org/10.1109/ASPDAC.2017.7858308"
+  },
+  {
+    year: 2017,
+    type: "Conference",
+    title: "A 142mops/mw integrated programmable array accelerator for smart visual processing",
+    authors: "Satyajit Das, Davide Rossi, Kevin J. M. Martin, Philippe Coussy, Luca Benini",
+    venue: "IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–4, IEEE",
+    doi: "",
+    doi_url: ""
+  },
+  {
+    year: 2016,
+    type: "Conference",
+    title: "A scalable design approach to efficiently map applications on CGRAs",
+    authors: "Satyajit Das, Thomas Peyret, Kevin J. M. Martin, Gwenolé Corre, Mathieu Thevenin, Philippe Coussy",
+    venue: "IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 655–660, IEEE",
+    doi: "10.1109/ISVLSI.2016.54",
+    doi_url: "https://doi.org/10.1109/ISVLSI.2016.54"
+  },
+  {
+    year: 2014,
+    type: "Conference",
+    title: "Remote cache-timing attacks against AES",
+    authors: "V. Saraswat, D. Feldman, D. F. Kune, Satyajit Das",
+    venue: "First Workshop on Cryptography and Security in Computing Systems, pp. 45–48, ACM",
+    doi: "10.1145/2556315.2556325",
+    doi_url: "https://doi.org/10.1145/2556315.2556325"
+  }
 ];
 
 // ── Infrastructure ──
