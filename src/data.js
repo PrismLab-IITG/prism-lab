@@ -38,10 +38,22 @@ export const projectStaff = [
     name: "Dhanvanth Kumar Gude",
     role: "Assistant Project Engineer",
     affiliation: "Associated with PRISM Lab and ISEA Project Phase III",
-    prev: "Ex-Project Intern (Sept 2025 – May 2026) @prismlab",
-    topic: "Research Topic: Security and Privacy in IoT Environments",
+    // prev: "Ex-Project Intern (Sept 2025 – May 2026) @prismlab",
+    // topic: "Research Topic: Security and Privacy in IoT Environments",
     email: "gudekumar@rnd.iitg.ac.in",
     photo: "/images/Dhanvanth.jpg",
+  },
+  {
+    name: "Sagar Kumar Panigrah", 
+    role: "Project Associate", 
+    email: "", 
+    photo: "/images/SagarKumarPanigrah.jpeg",
+  },
+  {
+    name: "Sheryoshi Ghose", 
+    role: "Project Associate", 
+    email: "shreyoshig561@rnd.iitg.ac.in", 
+    photo: "/images/SheryoshiGhose.jpeg",
   },
 ];
 
@@ -63,7 +75,7 @@ export const sciAdmin = [
 export const mtech = [
   { name: "Isha Jain", role: "M.Tech Student", batch: "MTech 2nd Year", email: "isha.jain@iitg.ac.in", photo: "/images/Isha.jpg" },
   { name: "Anupam Das", role: "M.Tech Student", batch: "MTech 2nd Year", email: "d.anupam@iitg.ac.in", photo: "/images/Anupam Das.jpg" },
-  { name: "Ritik Tiwari", role: "M.Tech Student", batch: "MTech 2nd Year", email: "ritik.tiwari@iitg.ac.in", photo: "" },
+  { name: "Ritik Tiwari", role: "M.Tech Student", batch: "MTech 2nd Year", email: "ritik.tiwari@iitg.ac.in", photo: "/images/RitwikTiwari.jpeg" },
 ];
 
 export const interns = [
@@ -74,6 +86,16 @@ export const interns = [
     email: "pendurthipavansai@gmail.com",
     photo: "/images/Pavan.jpg",
   },
+  {
+    name: "Nived Sagar",
+    role: "Intern",
+    homeInstitution: "Karunya University, Coimbatore",
+    email: "knived08@gmail.com",
+    photo: "/images/NivedSagar.png",
+  },
+  {
+    
+  }
 ];
 
 export const alumni = [
