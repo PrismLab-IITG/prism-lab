@@ -93,9 +93,9 @@ export const interns = [
     email: "knived08@gmail.com",
     photo: "/images/NivedSagar.png",
   },
-  {
-    
-  }
+  // {
+
+  // }
 ];
 
 export const alumni = [
