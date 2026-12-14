@@ -305,12 +305,43 @@ export function HomePage() {
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                   <Cpu size={13} color="var(--text-muted)" />
                   <span style={{ fontSize: 11, fontWeight: 600, color: "var(--accent)", textTransform: "uppercase", letterSpacing: "0.08em" }}>{newsItems[0].type}</span>
-                  <span style={{ fontSize: 12, color: "var(--text-faint)" }}>• {newsItems[0].date}</span>
+                  <span style={{ fontSize: 12, color: "var(--text-faint)" }}>• {newsItems[0].displayDate || newsItems[0].date}</span>
                 </div>
-                <p style={{ fontSize: 17, fontWeight: 600, color: "var(--text-primary)", marginBottom: 10, lineHeight: 1.5 }}>{newsItems[0].title}</p>
+
+                {newsItems[0].link ? (
+                  <a
+                    href={newsItems[0].link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: "none", color: "inherit", display: "block" }}
+                  >
+                    <p style={{ fontSize: 17, fontWeight: 600, color: "var(--text-primary)", marginBottom: 10, lineHeight: 1.5 }}>
+                      {newsItems[0].title}
+                    </p>
+                  </a>
+                ) : (
+                  <p style={{ fontSize: 17, fontWeight: 600, color: "var(--text-primary)", marginBottom: 10, lineHeight: 1.5 }}>
+                    {newsItems[0].title}
+                  </p>
+                )}
+
                 <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 14 }}>{newsItems[0].desc}</p>
-                <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
-                  {newsItems[0].tags.map(t => <Tag key={t}>{t}</Tag>)}
+
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                  <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
+                    {newsItems[0].tags.map(t => <Tag key={t}>{t}</Tag>)}
+                  </div>
+
+                  {newsItems[0].link && (
+                    <a
+                      href={newsItems[0].link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}
+                    >
+                      Go to Conference Website →
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
