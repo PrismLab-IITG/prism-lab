@@ -50,10 +50,10 @@ export const projectStaff = [
     photo: "/images/SagarKumarPanigrah.jpeg",
   },
   {
-    name: "Sheryoshi Ghose", 
+    name: "Sheryoshi Ghosh", 
     role: "Project Associate", 
     email: "shreyoshig561@rnd.iitg.ac.in", 
-    photo: "/images/SheryoshiGhose.jpeg",
+    photo: "/images/SheryoshiGhosh.jpeg",
   },
 ];
 
