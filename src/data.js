@@ -50,10 +50,10 @@ export const projectStaff = [
     photo: "/images/SagarKumarPanigrah.jpeg",
   },
   {
-    name: "Sheryoshi Ghose", 
+    name: "Sheryoshi Ghosh", 
     role: "Project Associate", 
     email: "shreyoshig561@rnd.iitg.ac.in", 
-    photo: "/images/SheryoshiGhose.jpeg",
+    photo: "/images/SheryoshiGhosh.jpeg",
   },
 ];
 
@@ -93,9 +93,13 @@ export const interns = [
     email: "knived08@gmail.com",
     photo: "/images/NivedSagar.png",
   },
-  // {
-
-  // }
+  {
+    name: "Rama Neeraj Dungala",
+    role: "Intern",
+    homeInstitution: "Indian Institute of Technology, Guwahati",
+    email: "dungala.neeraj@iitg.ac.in",
+    photo: "/images/RamaNeerajDungala.jpeg",
+  }
 ];
 
 export const alumni = [
@@ -453,6 +457,18 @@ export const infrastructure = [
 
 // ── News ──
 export const newsItems = [
+  {
+    date: "26 December 2026",
+    displayDate: "26–27 Dec 2026",
+    type: "Invited Talk",
+    title: "Dr. Satyajit Das Invited Speaker at AI Confluence 2026",
+    talkTitle: "Where Is Your AI Looking? Attention Hijacking in Vision Transformers",
+    venue: "Main Auditorium, IIT Guwahati",
+    desc: "Dr. Satyajit Das, Lab Director of PRISM Lab and Assistant Professor at CSE, IIT Guwahati, will speak at AI Confluence 2026 (26–27 Dec 2026, Main Auditorium, IIT Guwahati) on “Where Is Your AI Looking? Attention Hijacking in Vision Transformers,” covering intermediate-layer attention hijacking and implications for edge hardware accelerators.",
+    tags: ["AI Confluence 2026", "Vision Transformers", "AI Security", "Invited Talk", "IIT Guwahati"],
+    link: "https://oes.iitg.ac.in/ai-confluence/"
+  },
+
   { date: "23 September 2026", type: "Achievement", title: "Team AATeAm Wins East Zone of BOSS OS Bug Bounty Programme 2026", desc: "A proud moment for PRISM Lab, IIT Guwahati! Team AATeAm from PRISM Lab, Department of Computer Science and Engineering, IIT Guwahati, has emerged as the East Zone Winner of the BOSS OS Bug Bounty Programme 2026.", tags: ["Cybersecurity", "CDAC India", "BOSS OS", "Bug Bounty", "Student Achievement"]},
   {
     date: "19 September 2026",
