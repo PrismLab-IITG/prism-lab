@@ -19,6 +19,13 @@ export const phd = [
     email: "a.neogi@iitg.ac.in",
     photo: "/images/Abhishek.jpg",
   },
+    { 
+    name: "Rishita Mishra", 
+    role: "PhD Scholar",
+    batch: "PhD 1stYear",
+    email: "rishitamishra@rnd.iitg.ac.in", 
+    photo: "/images/rishita.jpg",
+  },
 ];
 
 export const projectStaff = [
@@ -35,18 +42,9 @@ export const projectStaff = [
     photo: "/images/ankit.jpg", 
   },
   {
-    name: "Dhanvanth Kumar Gude",
-    role: "Assistant Project Engineer",
-    affiliation: "Associated with PRISM Lab and ISEA Project Phase III",
-    // prev: "Ex-Project Intern (Sept 2025 – May 2026) @prismlab",
-    // topic: "Research Topic: Security and Privacy in IoT Environments",
-    email: "gudekumar@rnd.iitg.ac.in",
-    photo: "/images/Dhanvanth.jpg",
-  },
-  {
     name: "Sagar Kumar Panigrah", 
     role: "Project Associate", 
-    email: "", 
+    email: "sagarkp@rnd.iitg.ac.in", 
     photo: "/images/SagarKumarPanigrah.jpeg",
   },
   {
@@ -58,12 +56,6 @@ export const projectStaff = [
 ];
 
 export const sciAdmin = [
-  { 
-    name: "Rishita Mishra", 
-    role: "Scientific Administrative Assistant", 
-    email: "rishitamishra@rnd.iitg.ac.in", 
-    photo: "/images/rishita.jpg",
-  },
   { 
     name: "Nitish Kalita", 
     role: "Scientific Administrative Assistant", 
@@ -126,6 +118,15 @@ export const alumni = [
     homeInstitution: "IIIT Manipur",
     email: "aryan200227@gmail.com",
     photo: "/images/Aryan.jpg",
+  },
+  {
+    name: "Dhanvanth Kumar Gude",
+    role: "Assistant Project Engineer",
+    affiliation: "Associated with PRISM Lab and ISEA Project Phase III",
+    // prev: "Ex-Project Intern (Sept 2025 – May 2026) @prismlab",
+    // topic: "Research Topic: Security and Privacy in IoT Environments",
+    email: "gudekumar@rnd.iitg.ac.in",
+    photo: "/images/Dhanvanth.jpg",
   },
 ];
 
@@ -209,6 +210,18 @@ export const fundedProjects = [
 // ];
 
  export const publications = [
+  {
+    year: 2026,
+    type: "Patents",
+    title: "A Method and a System for Privacy-Preserving Authentication and Attestation in Decentralized IoT Swarms",
+    authors: "Satyajit Das, Dhanvanth Kumar Gude, Tamarapalli Venkatesh, John Jose, Ruchika Gupta",
+    applicant: "IIT Guwahati",
+    pubDate: "05-06-2026",
+    pubNumber: "23/2026",
+    appNumber: "202631037175",
+    venue: "Applicant: IIT Guwahati · Published 05-06-2026 · Publication No. 23/2026 · Application No. 202631037175"
+  },
+
   {
     year: 2026,
     type: "Journal",
@@ -447,16 +460,159 @@ export const fundedProjects = [
 
 // ── Infrastructure ──
 export const infrastructure = [
-  { category: "HARDWARE", title: "FPGA Development Cluster", desc: "Xilinx/AMD Alveo FPGA cluster featuring Vivado and Vitis HLS flows for on-chip hardware security prototyping, side-channel analysis, reconfigurable computing research, and custom cryptographic accelerator design.", tools: ["Vivado Design Suite","Vitis HLS","ModelSim / QuestaSim","RISC-V Toolchain","Xilinx"] },
-  { category: "COMPUTING", title: "High-Performance Computing Nodes", desc: "Multi-GPU compute servers supporting deep learning accelerator research, SoC simulation, AI-driven security applications, and large-scale network traffic analysis.", tools: ["AMD EPYC 7004","AMD RTX 5090","GNS3 Network Simulator"] },
-  { category: "NETWORKING", title: "Cybersecurity Testbed", desc: "Isolated network laboratory environment for security research, intrusion detection validation, and distributed system evaluation in controlled conditions.", tools: ["Cisco Catalyst 9000","Palo Alto Firewall","GNS3 Network Simulator","Wireshark Cluster"] },
-  { category: "EMBEDDED", title: "Ultra-Low Power & IoT Lab", desc: "Full-spectrum embedded development environment supporting STM32, ESP32, Raspberry Pi, and Arduino platforms for IoT security research, ultra-low power computing, and lightweight cryptography implementation.", tools: ["SoC Microcontrollers","ChipWhisperer","EM Probe Station","Oscilloscope & Logic Analyzer"] },
-  { category: "SOC DESIGN", title: "SoC & CGRA Design Workstations", desc: "Dedicated workstations for System on Chip design, CGRA architecture development, high-level synthesis, and reconfigurable computing research with industry-standard EDA tools.", tools: ["Synopsys Design Compiler","Cadence Virtuoso","Modelsim / Questasim","Vitis / Vivado"] },
-  { category: "WIRELESS", title: "Wireless & 5G Security Setup", desc: "Software-defined radio platform and 5G testbed for evaluating wireless protocol security, RF fingerprinting, IoT network security, and next-generation network security research.", tools: ["USRP B210 SDR","5G Testbed","GNU Radio","OpenAirInterface"] },
+  {
+    category: "HARDWARE",
+    title: "FPGA & Reconfigurable Computing Platforms",
+    desc: "FPGA development infrastructure supporting SoC prototyping, hardware-software co-design, RISC-V architecture research, reconfigurable computing, hardware security experimentation, and custom accelerator development. The laboratory maintains AMD/Xilinx Kria and Zynq UltraScale+ development platforms.",
+    tools: [
+      "AMD Kria KR260 Robotics Starter Kit (2 Units)",
+      "AMD ZCU102 Evaluation Board (1 Unit)",
+      "AMD Vivado Design Suite",
+      "AMD Vitis",
+      "Vitis HLS"
+    ]
+  },
+
+  {
+    category: "COMPUTING",
+    title: "Heterogeneous Computing Infrastructure",
+    desc: "GPU-accelerated computing infrastructure for deep learning, AI accelerator research, computer vision, hardware-software co-design, machine learning, and computationally intensive experiments. The infrastructure includes dedicated workstations equipped with NVIDIA professional and consumer GPU architectures.",
+    tools: [
+      "Lenovo ThinkStation P5",
+      "Intel Xeon w5-2455X",
+      "NVIDIA RTX PRO 5000 Blackwell (72GB)",
+      "HP Z2 Tower G1i Workstation",
+      "Intel Core Ultra 9 285",
+      "NVIDIA RTX 2000 Ada Generation",
+      "NVIDIA RTX 3050 Workstation",
+      "RTX 4050 GPU-equipped Laptops",
+      "64GB / 32GB System Memory"
+    ]
+  },
+
+  {
+    category: "EMBEDDED",
+    title: "Embedded Systems & Edge Computing Lab",
+    desc: "Embedded development infrastructure for edge computing, operating systems research, energy-efficient computing, firmware development, and hardware-software integration. The laboratory supports experimentation across ARM-based single-board computers, embedded GPU platforms, and microcontroller architectures.",
+    tools: [
+      "Raspberry Pi 5",
+      "Raspberry Pi 4 Model B (8GB)",
+      "NVIDIA Jetson Development Boards",
+      "ESP32 Development Platforms",
+      "ESP32-S3",
+      "ESP32-C6",
+      "STM32 Nucleo-144 (L4R5ZI-P)",
+      "Nordic nRF52840"
+    ]
+  },
+
+  {
+    category: "NETWORKING",
+    title: "IoT & Network Systems Testbed",
+    desc: "A practical networking and IoT experimentation environment supporting wireless communication, connected device development, networked embedded systems, smart-device integration, and controlled network security experiments.",
+    tools: [
+      "TP-Link Archer AX23 Wi-Fi 6 Router",
+      "TP-Link TL-SG105E Gigabit Smart Switch",
+      "Gigabit Ethernet Switch",
+      "Zigbee 3.0",
+      "Z-Wave 800",
+      "Wi-Fi & Bluetooth Low Energy",
+      "SONOFF Smart Home Devices"
+    ]
+  },
+
+  {
+    category: "WIRELESS",
+    title: "Wireless Communication & IoT Platforms",
+    desc: "Wireless development infrastructure for experimentation with low-power communication protocols, wireless embedded systems, IoT device connectivity, smart-home networks, and communication protocol security.",
+    tools: [
+      "ESP32 Wi-Fi / Bluetooth",
+      "ESP32-C6",
+      "Nordic nRF52840",
+      "Silicon Labs Z-Wave 800 Development Kit",
+      "SONOFF Zigbee USB Dongle",
+      "SONOFF Z-Wave USB Dongle",
+      "Zigbee Motion Sensors",
+      "Z-Wave Smart Devices"
+    ]
+  },
+
+  {
+    category: "MEASUREMENT",
+    title: "Power Monitoring & Embedded Instrumentation",
+    desc: "Embedded instrumentation and power-monitoring equipment supporting research in energy-efficient computing, low-power embedded systems, hardware performance evaluation, and power consumption analysis.",
+    tools: [
+      "Nordic Power Profiler Kit II (PPK2)",
+      "INA226 Voltage / Current / Power Sensors",
+      "INA219 Energy Monitoring Modules",
+      "BME280 Environmental Sensor",
+      "PIR Motion Sensors",
+      "Embedded Sensor Interfaces",
+      "Relay & Actuator Modules"
+    ]
+  }
 ];
+
+// ── WCSCS 2027 Conference ──
+export const wcscs2027 = {
+  shortName: "WCSCS 2027",
+  title: "Workshop on Emerging Technologies in Cybersecurity and Secure Computing Systems",
+  tagline: "A Two-Day Technical Workshop",
+  dates: "23–24 January 2027",
+  venue: "IIT Guwahati, Assam",
+  organisedBy: "PRISM Lab & NGS Lab, Department of Computer Science and Engineering, Indian Institute of Technology Guwahati",
+  sponsors: [
+    "Ministry of Electronics and Information Technology (MeitY)",
+    "Anusandhan National Research Foundation (ANRF)",
+    "Information Security Education and Awareness (ISEA)"
+  ],
+  themes: [
+    { icon: "shield", title: "Cybersecurity and Privacy" },
+    { icon: "lock", title: "Cryptography and Post-Quantum Security" },
+    { icon: "cpu", title: "Hardware and System Security" },
+    { icon: "network", title: "Embedded and IoT Security" }
+  ],
+  speakers: [
+    { name: "Prof. Jaydeb Bhaumik", role: "Professor, Department of ETCE", affiliation: "Jadavpur University, Kolkata", photo: "/images/sp-jaydeb.jpg" },
+    { name: "Dr. Vishal Saraswat", role: "Head – Research & Innovation", affiliation: "Bosch Global Software Technologies", photo: "/images/sp-vishal.jpg" },
+    { name: "Dr. Moumita Patra", role: "Associate Professor, Department of CSE", affiliation: "Indian Institute of Technology Guwahati", photo: "/images/sp-moumita.jpg" },
+    { name: "Dr. Satyajit Das", role: "Assistant Professor, Department of CSE", affiliation: "Indian Institute of Technology Guwahati", photo: "/images/sp-satyajit.jpg" }
+  ],
+  programme: [
+    "Expert lectures and technical discussions",
+    "Hands-on sessions"
+  ],
+  participation: [
+    "Workshop participation is free of charge.",
+    "Hostel accommodation and meals will be provided at no cost, conditioned on availability.",
+    "A refundable registration deposit is required to confirm participation.",
+    "The full deposit will be refunded at the end of the workshop, subject to full attendance on both days."
+  ],
+  registrationLink: "https://forms.gle/RVCoAitxtXVgTVGM9",
+  contactEmail: "prismlab@iitg.ac.in",
+  brochure: "/WCSCS-2027-Brochure.pdf",
+  poster: "/images/wcscs2027.png",
+  posterPlain: "/images/wcscs2027-nofooter.png",
+  campus: "/images/wcscs-campus.jpg",
+  heroImg: "/images/wcscs-hero.jpg",
+  logosOrg: "/images/wcscs-logos-org.png",
+  logosSpon: "/images/wcscs-logos-spon.png",
+  qr: "/images/wcscs-qr.svg"
+};
 
 // ── News ──
 export const newsItems = [
+  {
+    date: "23 January 2027",
+    displayDate: "23–24 Jan 2027",
+    type: "Conference / Workshop",
+    title: "WCSCS 2027 — Workshop on Emerging Technologies in Cybersecurity and Secure Computing Systems",
+    venue: "IIT Guwahati, Assam",
+    desc: "PRISM Lab & NGS Lab, Department of CSE, IIT Guwahati, are organising WCSCS 2027, a two-day technical workshop on 23–24 January 2027. The workshop spans cybersecurity and privacy, cryptography and post-quantum security, hardware and system security, and embedded and IoT security, featuring expert lectures, technical discussions, and hands-on sessions. Participation is free of charge.",
+    tags: ["WCSCS 2027", "Workshop", "Cybersecurity", "Secure Computing", "IIT Guwahati"],
+    image: "/images/wcscs2027-banner.png",
+    pageLink: "/wcscs-2027"
+  },
   {
     date: "26 December 2026",
     displayDate: "26–27 Dec 2026",

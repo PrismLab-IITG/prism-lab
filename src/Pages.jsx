@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Shield, Lock, Cpu, Globe, RefreshCw, Network, ArrowRight, Phone, Mail, Zap, ChevronRight, User } from "lucide-react";
-import { director, phd, projectStaff, sciAdmin, mtech, interns, alumni, researchAreas, fundedProjects, publications, infrastructure, newsItems } from "./data";
+import { Shield, Lock, Cpu, Globe, RefreshCw, Network, ArrowRight, Phone, Mail, Zap, ChevronRight, User, Calendar, MapPin, Clock } from "lucide-react";
+import { director, phd, projectStaff, sciAdmin, mtech, interns, alumni, researchAreas, fundedProjects, publications, infrastructure, newsItems, wcscs2027 } from "./data";
 import { PageHeader, Footer } from "./Layout";
 
 const iconMap = {
@@ -308,7 +308,16 @@ export function HomePage() {
                   <span style={{ fontSize: 12, color: "var(--text-faint)" }}>• {newsItems[0].displayDate || newsItems[0].date}</span>
                 </div>
 
-                {newsItems[0].link ? (
+                {newsItems[0].pageLink ? (
+                  <Link
+                    to={newsItems[0].pageLink}
+                    style={{ textDecoration: "none", color: "inherit", display: "block" }}
+                  >
+                    <p style={{ fontSize: 17, fontWeight: 600, color: "var(--text-primary)", marginBottom: 10, lineHeight: 1.5 }}>
+                      {newsItems[0].title}
+                    </p>
+                  </Link>
+                ) : newsItems[0].link ? (
                   <a
                     href={newsItems[0].link}
                     target="_blank"
@@ -332,7 +341,14 @@ export function HomePage() {
                     {newsItems[0].tags.map(t => <Tag key={t}>{t}</Tag>)}
                   </div>
 
-                  {newsItems[0].link && (
+                  {newsItems[0].pageLink ? (
+                    <Link
+                      to={newsItems[0].pageLink}
+                      style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}
+                    >
+                      Go to Conference Website →
+                    </Link>
+                  ) : newsItems[0].link && (
                     <a
                       href={newsItems[0].link}
                       target="_blank"
@@ -485,7 +501,7 @@ export function InfrastructurePage() {
           <div style={{ textAlign: "center", padding: "48px 0" }}>
             <h2 style={{ fontSize: 30, fontWeight: 700, color: "var(--text-primary)", marginBottom: 14 }}>Access &amp; Collaboration</h2>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", marginBottom: 28, maxWidth: 520, margin: "0 auto 28px", lineHeight: 1.7 }}>PRISM Lab infrastructure is available to all lab members and affiliated researchers. For equipment access or collaborative research opportunities, please contact the lab.</p>
-            <button style={{ background: "var(--accent)", color: "#0a1628", fontWeight: 700, fontSize: 15, padding: "13px 28px", borderRadius: 50, border: "none", cursor: "pointer" }}>Request Access</button>
+            {/* <button style={{ background: "var(--accent)", color: "#0a1628", fontWeight: 700, fontSize: 15, padding: "13px 28px", borderRadius: 50, border: "none", cursor: "pointer" }}>Request Access</button> */}
           </div>
         </div>
       </section>
@@ -539,10 +555,11 @@ export function ResearchPage() {
 /* ════════════════════ PUBLICATIONS PAGE ════════════════════ */
 export function PublicationsPage() {
   const [filter, setFilter] = useState("All Publications");
-  const filters = ["All Publications","Journal Publications","Conference Publications","Workshop Publications"];
+  const filters = ["All Publications","Journal Publications","Conference Publications","Workshop Publications", "Patents"];
   const filtered = filter === "All Publications" ? publications : publications.filter(p => {
     if (filter === "Journal Publications") return p.type === "Journal";
     if (filter === "Conference Publications") return p.type === "Conference";
+    if (filter === "Patents") return p.type === "Patents";
     return p.type === "Workshop";
   });
   const years = [...new Set(filtered.map(p => p.year))].sort((a,b) => b-a);
@@ -569,7 +586,7 @@ export function PublicationsPage() {
                   {pubs.map((pub, i) => (
                     <div key={i} style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 12, padding: "20px 22px", display: "flex", gap: 18 }}>
                       <div style={{ width: 32, height: 32, borderRadius: 8, background: "var(--bg-secondary)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 2 }}>
-                        <span style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 700 }}>{pub.type === "Journal" ? "J" : "C"}</span>
+                        <span style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 700 }}>{pub.type === "Journal" ? "J" : pub.type === "Patents" ? "P" : "C"}</span>
                       </div>
                       <div style={{ flex: 1 }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 14, marginBottom: 5 }}>
@@ -718,6 +735,25 @@ export function NewsPage() {
                     <Tag key={t}>{t}</Tag>
                   ))}
                 </div>
+
+                {/* Link / CTA */}
+                {item.pageLink ? (
+                  <Link
+                    to={item.pageLink}
+                    style={{ display: "inline-block", marginTop: 16, fontSize: 14, fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}
+                  >
+                    Go to Conference Website →
+                  </Link>
+                ) : item.link && (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: "inline-block", marginTop: 16, fontSize: 14, fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}
+                  >
+                    Visit Website →
+                  </a>
+                )}
               </div>
 
               {/* YouTube Video */}
@@ -771,6 +807,345 @@ export function GalleryPage() {
           <p style={{ textAlign: "center", fontSize: 14, color: "var(--text-faint)", marginTop: 28 }}>No images in this category yet.</p>
         </div>
       </section>
+      <Footer />
+    </>
+  );
+}
+
+/* ════════════════════ WCSCS 2027 CONFERENCE PAGE ════════════════════ */
+/* Brochure theme: deep navy (#15294B / #0C1A33) + gold (#D6B263) + light blue-grey panels */
+const WC = {
+  navy900: "#0C1A33",
+  navy: "#15294B",
+  navy700: "#1C2538",
+  navyCard: "#1E3157",
+  gold: "#D6B263",
+  goldDark: "#A9852F",
+  light: "#EDF2F7",
+  lightBorder: "#D9DEE8",
+  textDark: "#1C2538",
+  muted: "#5B6478",
+  white: "#FFFFFF",
+};
+
+const wcscsAnim = `
+@keyframes wcFadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wcDrawLine { from { width: 0; } to { width: 96px; } }
+@keyframes wcFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes wcGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes wcPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(214,178,99,0.55); } 50% { box-shadow: 0 0 0 14px rgba(214,178,99,0); } }
+@keyframes wcShimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes wcFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wcScrollDot { 0% { transform: translateY(-14px); } 50% { transform: translateY(42px); } 100% { transform: translateY(-14px); } }
+.wc-card { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s, border-color 0.35s; }
+.wc-card:hover { transform: translateY(-8px); box-shadow: 0 18px 40px -18px rgba(12,26,51,0.45); border-color: ${WC.gold} !important; }
+.wc-btn-primary { transition: transform 0.25s, box-shadow 0.25s; }
+.wc-btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 28px -8px rgba(214,178,99,0.7); }
+.wc-btn-ghost { transition: background 0.25s, border-color 0.25s, transform 0.25s; }
+.wc-btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: ${WC.gold}; transform: translateY(-2px); }
+.wc-title-shimmer { background: linear-gradient(100deg, #FFFFFF 30%, ${WC.gold} 50%, #FFFFFF 70%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: wcShimmer 5.5s linear infinite; }
+.wc-poster-wrap { transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s; }
+.wc-poster-wrap:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 30px 60px -24px rgba(12,26,51,0.55); }
+.wc-partner { position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s; }
+.wc-partner:hover { transform: translateY(-8px); box-shadow: 0 24px 50px -22px rgba(12,26,51,0.4); }
+.wc-partner img { transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+.wc-partner:hover img { transform: scale(1.04); }
+.wc-speaker { transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s, border-color 0.4s; }
+.wc-speaker:hover { transform: translateY(-10px); box-shadow: 0 24px 46px -20px rgba(12,26,51,0.55); }
+.wc-speaker-ring { position: relative; width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 16px; padding: 4px; background: linear-gradient(135deg, ${WC.gold}, ${WC.goldDark}); transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.wc-speaker:hover .wc-speaker-ring { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(214,178,99,0.22); }
+.wc-speaker-photo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; filter: saturate(0.92) contrast(1.02); transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), filter 0.5s ease; }
+.wc-speaker:hover .wc-speaker-photo { transform: scale(1.1); filter: saturate(1.12) contrast(1.05); }
+.wc-speaker-badge { position: absolute; bottom: 2px; right: 2px; width: 26px; height: 26px; border-radius: 50%; background: ${WC.gold}; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.6); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1); border: 2px solid #fff; }
+.wc-speaker:hover .wc-speaker-badge { opacity: 1; transform: scale(1); }
+.wc-theme-ico { transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), background 0.35s; }
+.wc-card:hover .wc-theme-ico { transform: rotate(-8deg) scale(1.12); background: rgba(214,178,99,0.28) !important; }
+@media (max-width: 920px) {
+  .wc-hero-split { grid-template-columns: 1fr !important; }
+  .wc-hero-img { min-height: 42vh !important; }
+  .wc-hero-pad { padding: 56px 28px !important; }
+}
+@media (max-width: 820px) {
+  .wc-hero-title { font-size: 56px !important; }
+  .wc-grid-2 { grid-template-columns: 1fr !important; }
+  .wc-grid-4 { grid-template-columns: 1fr 1fr !important; }
+  .wc-themes { grid-template-columns: 1fr !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wc-title-shimmer { animation: none; }
+  .wc-hero-bg { transform: none !important; }
+}
+`;
+
+/* Scroll progress bar */
+function ScrollProgress() {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      setP(max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, []);
+  return <div style={{ position: "fixed", top: 0, left: 0, height: 3, width: `${p * 100}%`, background: `linear-gradient(90deg, ${WC.goldDark}, ${WC.gold})`, zIndex: 2000, boxShadow: `0 0 10px rgba(214,178,99,0.6)`, transition: "width 0.08s linear" }} />;
+}
+
+/* Hero building parallax layer */
+/* Scroll-driven navy duotone that fades back to full colour as you scroll */
+function useScrollTint() {
+  const tintRef = useRef(null);
+  const imgRef = useRef(null);
+  useEffect(() => {
+    let raf = null;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const vh = window.innerHeight || 1;
+        const p = Math.min(1, Math.max(0, window.scrollY / (vh * 0.75)));
+        if (tintRef.current) tintRef.current.style.opacity = String(1 - p);
+        if (imgRef.current) imgRef.current.style.transform = `scale(${1.06 - p * 0.06})`;
+        raf = null;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+  return [tintRef, imgRef];
+}
+
+/* Scroll-reveal wrapper with direction */
+function Reveal({ children, delay = 0, dir = "up", style }) {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setShown(true); obs.disconnect(); } },
+      { threshold: 0.15 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  const hidden = { up: "translateY(34px)", left: "translateX(-46px)", right: "translateX(46px)", scale: "scale(0.9)" }[dir] || "translateY(34px)";
+  return (
+    <div ref={ref} style={{ opacity: shown ? 1 : 0, transform: shown ? "none" : hidden, transition: `opacity 0.75s cubic-bezier(0.22,1,0.36,1) ${delay}ms, transform 0.75s cubic-bezier(0.22,1,0.36,1) ${delay}ms`, willChange: "opacity, transform", ...style }}>
+      {children}
+    </div>
+  );
+}
+
+function WCLabel({ children, onDark }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 12, fontWeight: 700, color: WC.gold, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 22 }}>
+      <span style={{ width: 30, height: 2, background: WC.gold, display: "block" }} /> {children} <span style={{ width: 30, height: 2, background: WC.gold, display: "block" }} />
+    </div>
+  );
+}
+
+export function WCSCS2027Page() {
+  const c = wcscs2027;
+  const [tintRef, heroImgRef] = useScrollTint();
+  const goldIcon = {
+    shield: <Shield size={22} color={WC.gold} />,
+    lock: <Lock size={22} color={WC.gold} />,
+    cpu: <Cpu size={22} color={WC.gold} />,
+    network: <Network size={22} color={WC.gold} />,
+  };
+  return (
+    <>
+      <style>{wcscsAnim}</style>
+      <ScrollProgress />
+
+      {/* ───── Hero: split — building (left) · conference (right) ───── */}
+      <section className="wc-hero-split" style={{ position: "relative", minHeight: "100vh", display: "grid", gridTemplateColumns: "1.05fr 0.95fr" }}>
+        {/* LEFT — building photo with navy duotone that fades to colour on scroll */}
+        <div className="wc-hero-img" style={{ position: "relative", overflow: "hidden", isolation: "isolate", minHeight: "60vh", background: WC.navy900 }}>
+          <img ref={heroImgRef} src={c.heroImg} alt="Indian Institute of Technology Guwahati" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.06)", willChange: "transform" }} />
+          {/* navy duotone overlay (opacity driven by scroll) */}
+          <div ref={tintRef} style={{ position: "absolute", inset: 0, background: WC.navy, mixBlendMode: "color", opacity: 1, transition: "opacity 0.25s linear", pointerEvents: "none" }} />
+          {/* subtle depth + darken toward the seam */}
+          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(90deg, rgba(8,18,38,0.25) 0%, transparent 35%, transparent 70%, rgba(12,26,51,0.55) 100%)`, zIndex: 2, pointerEvents: "none" }} />
+          {/* caption chip over the photo */}
+          <div style={{ position: "absolute", left: 28, bottom: 26, zIndex: 3, display: "flex", alignItems: "center", gap: 10, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.92)", background: "rgba(8,18,38,0.55)", border: "1px solid rgba(255,255,255,0.18)", backdropFilter: "blur(6px)", padding: "9px 16px", borderRadius: 50 }}>
+            <MapPin size={14} color={WC.gold} /> IIT Guwahati, Assam
+          </div>
+          {/* corner bracket */}
+          <div style={{ position: "absolute", top: 26, left: 26, width: 44, height: 44, borderLeft: `2px solid ${WC.gold}`, borderTop: `2px solid ${WC.gold}`, opacity: 0.8, zIndex: 3 }} />
+        </div>
+
+        {/* RIGHT — conference identity on navy */}
+        <div className="wc-hero-pad" style={{ position: "relative", overflow: "hidden", background: `linear-gradient(160deg, ${WC.navy900} 0%, ${WC.navy} 60%, #1b3763 100%)`, display: "flex", flexDirection: "column", justifyContent: "center", padding: "96px 60px" }}>
+          {/* soft gold glow */}
+          <div style={{ position: "absolute", top: "-10%", right: "-10%", width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, rgba(214,178,99,0.16), transparent 70%)", animation: "wcFloat 11s ease-in-out infinite", pointerEvents: "none" }} />
+          {/* gold seam line */}
+          <div style={{ position: "absolute", top: 0, left: 0, width: 4, height: "100%", background: `linear-gradient(${WC.gold}, ${WC.goldDark})` }} />
+          {/* corner bracket */}
+          <div style={{ position: "absolute", bottom: 26, right: 26, width: 44, height: 44, borderRight: `2px solid ${WC.gold}`, borderBottom: `2px solid ${WC.gold}`, opacity: 0.8 }} />
+
+          <div style={{ position: "relative", zIndex: 1, maxWidth: 560 }}>
+            <div style={{ opacity: 0, animation: "wcFadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.05s forwards", fontSize: 12.5, fontWeight: 600, color: WC.gold, letterSpacing: "0.28em", textTransform: "uppercase", marginBottom: 22 }}>{c.tagline}</div>
+            <h1 className="wc-hero-title" style={{ opacity: 0, animation: "wcFadeUp 0.85s cubic-bezier(0.22,1,0.36,1) 0.16s forwards", fontSize: 92, fontWeight: 800, lineHeight: 0.88, letterSpacing: "-0.035em", margin: "0 0 18px", color: "white" }}>
+              WCSCS<br /><span style={{ fontWeight: 300, color: "rgba(255,255,255,0.92)" }}>20</span><span style={{ color: WC.gold }}>27</span>
+            </h1>
+            <div style={{ height: 4, borderRadius: 2, background: WC.gold, marginBottom: 24, animation: "wcDrawLine 0.9s cubic-bezier(0.22,1,0.36,1) 0.7s both" }} />
+            <p style={{ opacity: 0, animation: "wcFadeUp 0.85s cubic-bezier(0.22,1,0.36,1) 0.3s forwards", fontSize: 20, color: "rgba(255,255,255,0.9)", lineHeight: 1.45, margin: "0 0 30px", fontWeight: 300 }}>{c.title}</p>
+            <div style={{ opacity: 0, animation: "wcFadeUp 0.85s cubic-bezier(0.22,1,0.36,1) 0.42s forwards", display: "flex", flexDirection: "column", gap: 12, marginBottom: 36, color: "rgba(255,255,255,0.92)", fontSize: 15, fontWeight: 500 }}>
+              <span style={{ display: "flex", alignItems: "center", gap: 11 }}><Calendar size={17} color={WC.gold} /> {c.dates}</span>
+              <span style={{ display: "flex", alignItems: "center", gap: 11 }}><Clock size={17} color={WC.gold} /> Two-Day Technical Workshop</span>
+            </div>
+            <div style={{ opacity: 0, animation: "wcFadeUp 0.85s cubic-bezier(0.22,1,0.36,1) 0.54s forwards", display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 28 }}>
+              <a className="wc-btn-primary" href={c.registrationLink} target="_blank" rel="noopener noreferrer" style={{ background: WC.gold, color: WC.navy900, fontWeight: 700, fontSize: 15, letterSpacing: "0.02em", padding: "16px 32px", borderRadius: 4, textDecoration: "none", display: "flex", alignItems: "center", gap: 10 }}>
+                Register Now <ArrowRight size={17} />
+              </a>
+              <a className="wc-btn-ghost" href={c.brochure} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "white", fontWeight: 600, fontSize: 15, letterSpacing: "0.02em", padding: "16px 32px", borderRadius: 4, border: "1px solid rgba(255,255,255,0.45)", textDecoration: "none" }}>
+                Download Brochure
+              </a>
+            </div>
+            <div style={{ opacity: 0, animation: "wcFadeIn 0.9s ease 0.8s forwards", fontSize: 13, color: "rgba(255,255,255,0.62)", letterSpacing: "0.02em" }}>
+              Organised by <span style={{ color: "rgba(255,255,255,0.9)", fontWeight: 600 }}>PRISM Lab &amp; NGS Lab</span>, Dept. of CSE, IIT Guwahati
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───── Partners (Organised + Sponsored) ───── */}
+      <section style={{ background: WC.white, padding: "80px 32px" }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <Reveal><WCLabel>Partners &amp; Collaborators</WCLabel></Reveal>
+          <div className="wc-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginTop: 20 }}>
+            <Reveal dir="left">
+              <div className="wc-partner" style={{ background: WC.light, border: `1px solid ${WC.lightBorder}`, borderTop: `4px solid ${WC.gold}`, borderRadius: 16, padding: "30px 28px", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <img src={c.logosOrg} alt="Organised by IIT Guwahati, PRISM Lab and NGS Lab" style={{ width: "100%", maxWidth: 440, display: "block" }} />
+              </div>
+            </Reveal>
+            <Reveal dir="right">
+              <div className="wc-partner" style={{ background: WC.light, border: `1px solid ${WC.lightBorder}`, borderTop: `4px solid ${WC.gold}`, borderRadius: 16, padding: "30px 28px", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <img src={c.logosSpon} alt="Sponsored by Ministry of Electronics and IT, ANRF and ISEA" style={{ width: "100%", maxWidth: 440, display: "block" }} />
+              </div>
+            </Reveal>
+          </div>
+          <Reveal delay={120}>
+            <p style={{ textAlign: "center", fontSize: 13.5, color: WC.muted, marginTop: 26 }}>Department of Computer Science and Engineering, Indian Institute of Technology Guwahati</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ───── Technical Themes ───── */}
+      <section style={{ background: WC.light, padding: "84px 32px" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <Reveal><WCLabel>Technical Themes</WCLabel></Reveal>
+          <div className="wc-themes" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 18, marginTop: 24 }}>
+            {c.themes.map((t, i) => (
+              <Reveal key={t.title} delay={i * 110} dir={i % 2 === 0 ? "left" : "right"}>
+                <div className="wc-card" style={{ background: WC.white, border: `1px solid ${WC.lightBorder}`, borderRadius: 14, padding: "26px 28px", display: "flex", alignItems: "center", gap: 18, height: "100%" }}>
+                  <div className="wc-theme-ico" style={{ width: 52, height: 52, borderRadius: 13, background: "rgba(214,178,99,0.14)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{goldIcon[t.icon]}</div>
+                  <span style={{ fontSize: 17, fontWeight: 600, color: WC.textDark }}>{t.title}</span>
+                  <span style={{ marginLeft: "auto", fontSize: 26, fontWeight: 800, color: "rgba(21,41,75,0.08)" }}>0{i + 1}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── Speakers ───── */}
+      <section style={{ background: WC.navy, padding: "88px 32px", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", top: "18%", right: -60, width: 230, height: 230, borderRadius: "50%", background: "radial-gradient(circle, rgba(214,178,99,0.12), transparent 70%)", animation: "wcFloat 10s ease-in-out infinite", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: "6%", left: -50, width: 220, height: 220, borderRadius: "50%", background: "radial-gradient(circle, rgba(32,68,150,0.28), transparent 70%)", animation: "wcFloat 13s ease-in-out infinite reverse", pointerEvents: "none" }} />
+        <div style={{ position: "relative", maxWidth: 1120, margin: "0 auto" }}>
+          <Reveal><WCLabel onDark>Speakers</WCLabel></Reveal>
+          <div className="wc-grid-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18, marginTop: 24 }}>
+            {c.speakers.map((sp, i) => (
+              <Reveal key={sp.name} delay={i * 120} dir="scale">
+                <div className="wc-speaker" style={{ background: WC.light, borderTop: `3px solid ${WC.gold}`, border: `1px solid ${WC.lightBorder}`, borderTopWidth: 3, borderRadius: 12, padding: "28px 18px 24px", textAlign: "center", height: "100%" }}>
+                  <div className="wc-speaker-ring">
+                    <img className="wc-speaker-photo" src={sp.photo} alt={sp.name} loading="lazy" />
+                    <span className="wc-speaker-badge"><ChevronRight size={14} color={WC.navy900} /></span>
+                  </div>
+                  <h4 style={{ fontSize: 16, fontWeight: 700, color: WC.textDark, marginBottom: 8 }}>{sp.name}</h4>
+                  <p style={{ fontSize: 12.5, color: WC.muted, lineHeight: 1.5, marginBottom: 4 }}>{sp.role}</p>
+                  <p style={{ fontSize: 12.5, color: WC.goldDark, fontWeight: 600, lineHeight: 1.5 }}>{sp.affiliation}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── Programme + Participation ───── */}
+      <section style={{ background: WC.white, padding: "84px 32px" }}>
+        <div className="wc-grid-2" style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 44 }}>
+          <Reveal dir="left">
+            <div style={{ background: WC.light, border: `1px solid ${WC.lightBorder}`, borderRadius: 16, padding: "34px 32px", height: "100%" }}>
+              <h3 style={{ fontSize: 24, fontWeight: 700, color: WC.textDark, marginBottom: 22, display: "flex", alignItems: "center", gap: 10 }}><span style={{ width: 22, height: 3, background: WC.gold, display: "block" }} />Workshop Programme</h3>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+                {c.programme.map(p => (
+                  <li key={p} style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 15, color: WC.textDark, lineHeight: 1.6 }}>
+                    <span style={{ color: WC.gold, fontWeight: 800, fontSize: 18, lineHeight: 1.2 }}>•</span> {p}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ fontSize: 13, color: WC.muted, fontStyle: "italic", marginTop: 20 }}>Detailed schedule will be updated soon.</p>
+            </div>
+          </Reveal>
+          <Reveal dir="right">
+            <div style={{ background: WC.light, border: `1px solid ${WC.lightBorder}`, borderRadius: 16, padding: "34px 32px", height: "100%" }}>
+              <h3 style={{ fontSize: 24, fontWeight: 700, color: WC.textDark, marginBottom: 22, display: "flex", alignItems: "center", gap: 10 }}><span style={{ width: 22, height: 3, background: WC.gold, display: "block" }} />Participation &amp; Registration</h3>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+                {c.participation.map(p => (
+                  <li key={p} style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 15, color: WC.textDark, lineHeight: 1.6 }}>
+                    <span style={{ color: WC.gold, fontWeight: 800, fontSize: 18, lineHeight: 1.2 }}>•</span> {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ───── Poster + Register (footer CTA with single QR) ───── */}
+      <section style={{ background: `linear-gradient(135deg, ${WC.navy900}, ${WC.navy})`, padding: "88px 32px" }}>
+        <div className="wc-grid-2" style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 52, alignItems: "center" }}>
+          <Reveal dir="left">
+            <a className="wc-poster-wrap" href={c.brochure} target="_blank" rel="noopener noreferrer" style={{ display: "block", borderRadius: 16, overflow: "hidden", border: `1px solid rgba(214,178,99,0.3)` }}>
+              <img src={c.posterPlain} alt={`${c.shortName} brochure`} style={{ width: "100%", display: "block" }} />
+            </a>
+          </Reveal>
+          <Reveal dir="right">
+            <div>
+              <h3 style={{ fontSize: 36, fontWeight: 800, color: "white", lineHeight: 1.15, marginBottom: 18 }}>Join us at <span style={{ color: WC.gold }}>{c.shortName}</span></h3>
+              <p style={{ fontSize: 15, color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: 30 }}>Secure your spot for two days of expert lectures, technical discussions, and hands-on sessions on the frontiers of cybersecurity and secure computing systems.</p>
+              <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 28 }}>
+                <a className="wc-btn-primary" href={c.registrationLink} target="_blank" rel="noopener noreferrer" style={{ background: WC.gold, color: WC.navy900, fontWeight: 700, fontSize: 15, padding: "14px 28px", borderRadius: 50, textDecoration: "none", display: "flex", alignItems: "center", gap: 8 }}>
+                  Register Now <ArrowRight size={17} />
+                </a>
+                <a className="wc-btn-ghost" href={c.brochure} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "white", fontWeight: 500, fontSize: 15, padding: "14px 28px", borderRadius: 50, border: "1px solid rgba(255,255,255,0.35)", textDecoration: "none" }}>
+                  Download Brochure
+                </a>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 18, paddingTop: 22, borderTop: "1px solid rgba(255,255,255,0.14)" }}>
+                <a href={c.registrationLink} target="_blank" rel="noopener noreferrer" className="wc-card" style={{ background: "#fff", padding: 8, borderRadius: 12, display: "block", flexShrink: 0, lineHeight: 0 }}>
+                  <img src={c.qr} alt="Scan to register for WCSCS 2027" style={{ width: 92, height: 92, display: "block" }} />
+                </a>
+                <div>
+                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", color: WC.gold, textTransform: "uppercase", marginBottom: 7 }}>Scan to Register</div>
+                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.72)", margin: 0, lineHeight: 1.6 }}>
+                    Contact: <a href={`mailto:${c.contactEmail}`} style={{ color: WC.gold, textDecoration: "none", fontWeight: 600 }}>{c.contactEmail}</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <Footer />
     </>
   );
