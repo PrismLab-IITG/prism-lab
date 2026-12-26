@@ -74,7 +74,7 @@ export function Navbar({ dark, setDark }) {
     { label: "Research", path: "/research" },
     { label: "Publications", path: "/publications" },
     { label: "News", path: "/news" },
-    { label: "Gallery", path: "/gallery" },
+    // { label: "Gallery", path: "/gallery" },
   ];
 
   return (
