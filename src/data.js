@@ -223,6 +223,30 @@ export const fundedProjects = [
   },
 
   {
+    year: 2027,
+    type: "Journal",
+    title: "SNAP-2:4: A Unified 2:4 Semi-Structured Sparse INT8 Accelerator for SpMM and SpMV on an Edge FPGA",
+    authors: "Bijin Elsa Baby, Satyajit Das",
+    venue: "IEEE Access (Accepted)"
+  },
+  {
+    year: 2027,
+    type: "Conference",
+    title: "Gate-Driven and Link-Aware Layout Synthesis for Multi-Core Quantum Architectures",
+    authors: "Rajeswari Suance P S, Satyajit Das, John Jose, Maurizio Palesi",
+    venue: "Design, Automation & Test in Europe Conference (DATE) 2027 — Accepted Extended Abstract"
+  },
+  {
+    year: 2026,
+    type: "Conference",
+    title: "Topology and Reliability Aware Qubit Mapping for Quantum Core Systems",
+    authors: "Rajeswari Suance P S, Akansh Khandelwal, Surankan De, Satyajit Das, John Jose, Maurizio Palesi",
+    venue: "Proceedings of the 23rd ACM International Conference on Computing Frontiers (CF 2026)",
+    doi: "10.1145/3801487.3801820",
+    doi_url: "https://doi.org/10.1145/3801487.3801820"
+  },
+
+  {
     year: 2026,
     type: "Journal",
     title: "BAND: Balanced Acceleration for Nested Dependent-bound Loops on CGRAs",
@@ -529,12 +553,10 @@ export const infrastructure = [
       "ESP32 Wi-Fi / Bluetooth",
       "ESP32-C6",
       "Nordic nRF52840",
-      "Silicon Labs Z-Wave 800 Development Kit",
       "SONOFF Zigbee USB Dongle",
       "SONOFF Z-Wave USB Dongle",
       "Zigbee Motion Sensors",
-      "Z-Wave Smart Devices"
-    ]
+      ]
   },
 
   {

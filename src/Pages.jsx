@@ -346,7 +346,7 @@ export function HomePage() {
                       to={newsItems[0].pageLink}
                       style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}
                     >
-                      Go to Conference Website →
+                      Go to workshop Website →
                     </Link>
                   ) : newsItems[0].link && (
                     <a
@@ -742,7 +742,7 @@ export function NewsPage() {
                     to={item.pageLink}
                     style={{ display: "inline-block", marginTop: 16, fontSize: 14, fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}
                   >
-                    Go to Conference Website →
+                    Go to Workshop Website →
                   </Link>
                 ) : item.link && (
                   <a
